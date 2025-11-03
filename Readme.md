@@ -57,7 +57,7 @@ pip install django pytest-django pytest-html
 
 1. Clonez le dépôt :
    ```bash
-   git clone https://github.com/votre-utilisateur/projet_ecommerce.git
+   git clone https://github.com/Christ-Bleou/projet_ecommerce.git
    cd projet_ecommerce
 
 ### Structure du projet
