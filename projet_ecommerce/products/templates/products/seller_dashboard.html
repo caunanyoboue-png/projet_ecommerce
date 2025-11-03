@@ -1,0 +1,16 @@
+{% extends 'users/base.html' %}
+{% block title %}Tableau de bord Vendeur{% endblock %}
+{% block content %}
+<h2>Mes produits</h2>
+
+<a href="{% url 'product_create' %}">+ Ajouter un produit</a>
+<ul>
+    {% for product in products %}
+        <li>
+            {{ product.name }} – {{ product.price }} €
+            [<a href="{% url 'product_update' product.pk %}">Modifier</a>]
+            [<a href="{% url 'product_delete' product.pk %}">Supprimer</a>]
+        </li>
+    {% endfor %}
+</ul>
+{% endblock %}

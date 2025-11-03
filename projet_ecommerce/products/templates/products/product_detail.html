@@ -1,0 +1,37 @@
+{% extends 'users/base.html' %}
+{% block title %}{{ product.name }} — Ma Boutique{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-6 text-center">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="img-fluid rounded shadow-sm">
+        </div>
+
+        <div class="col-md-6">
+            <h2 class="fw-bold mb-3">{{ product.name }}</h2>
+            <p class="text-muted">{{ product.category.name }}</p>
+            <h4 class="text-success mb-3">{{ product.price }} €</h4>
+
+            <p class="mb-4">{{ product.description }}</p>
+
+            <form method="post" action="{% url 'add_to_cart' product.id %}">
+                {% csrf_token %}
+                <div class="input-group mb-3" style="max-width: 200px;">
+                    <span class="input-group-text">Quantité</span>
+                    <input type="number" name="quantity" value="1" min="1" class="form-control">
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-cart-plus"></i> Ajouter au panier
+                </button>
+            </form>
+
+            <hr class="my-4">
+
+            <a href="{% url 'product_list' %}" class="btn btn-outline-secondary">
+                ← Retour à la boutique
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

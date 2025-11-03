@@ -1,0 +1,57 @@
+{% extends 'users/base.html' %}
+{% block title %}Mon Panier — Ma Boutique{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="fw-bold mb-4 text-center">Mon panier</h2>
+
+    {% if cart_items %}
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Produit</th>
+                        <th>Prix unitaire</th>
+                        <th>Quantité</th>
+                        <th>Total</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart_items %}
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" width="60" class="rounded me-3">
+                                <span>{{ item.product.name }}</span>
+                            </div>
+                        </td>
+                        <td>{{ item.product.price }} €</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>{{ item.get_total_price }} €</td>
+                        <td>
+                            <a href="{% url 'remove_from_cart' item.product.id %}" class="btn btn-sm btn-outline-danger">
+                                Supprimer
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-4">
+            <h4>Total général : <span class="text-success">{{ cart_total }} €</span></h4>
+            <div>
+                <a href="{% url 'product_list' %}" class="btn btn-outline-secondary me-2">← Continuer les achats</a>
+                <a href="{% url 'checkout' %}" class="btn btn-success">Passer la commande</a>
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center mt-5">
+            Votre panier est vide 😕<br>
+            <a href="{% url 'product_list' %}" class="btn btn-primary mt-3">Voir les produits</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

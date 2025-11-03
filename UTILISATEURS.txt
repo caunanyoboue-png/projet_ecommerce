@@ -1,0 +1,76 @@
+UTILISATEURS
+
+VENDEUR
+Remplis les champs du formulaire :
+
+Nom d’utilisateur : vendeur_test
+Email : vendeur@test.com
+Mot de passe : vendeur123
+
+Remplis le formulaire :
+
+Nom : “Casque Bluetooth”
+Prix : 45,00
+Catégorie : “Électronique” (à créer si elle n’existe pas encore)
+Étiquettes : “casque, audio, sans-fil”
+
+CLIENT
+Nom d’utilisateur : test_client
+Email : client1@test.com
+Mot de passe : Test1234!
+
+Nom d’utilisateur : test_client_2
+Email : client2@test.com
+Mot de passe : Test1234!
+__________
+Nouveaux Produits pour la Démo
+
+Voici une liste de produits à créer manuellement dans votre interface /admin/ pour rendre la boutique plus vivante lors de la présentation.
+
+Catégorie : Électronique
+
+Nom : Chargeur "Le Foudroyant" 100W
+Prix : 35,00
+Catégorie : Électronique
+Étiquettes : chargeur, rapide, gan, usb-c
+
+Nom : Clé USB "Le Scribe" 64Go
+Prix : 15,00
+Catégorie : Électronique
+Étiquettes : stockage, usb, portable
+
+Catégorie : Livres
+
+Nom : "Django pour les Zéros Absolus"
+Prix : 22,50
+Catégorie : Livres
+Étiquettes : programmation, python, django, débutant
+
+Nom : "Le Cahier de Vacances de M. Sédrick"
+Prix : 19,99
+Catégorie : Livres
+Étiquettes : cahier de vacances, détente, blague, été
+
+Catégorie : Maison & Jardin
+
+Nom : Plante Verte "La Survivante" (Plastique)
+Prix : 12,00
+Catégorie : Maison & Jardin
+Étiquettes : décoration, faux, increvable, bureau
+
+Nom : Tasse de Café "Mode DEBUG"
+Prix : 14,90
+Catégorie : Maison & Jardin
+Étiquettes : café, mug, codeur, geek
+
+Catégorie : Vêtements
+
+Nom : T-Shirt "COMMIT 100%"
+Prix : 20,00
+Catégorie : Vêtements
+Étiquettes : t-shirt, dev, git, humour
+
+Nom : Chaussettes "Code Compilé" (Paire)
+Prix : 9,50
+Catégorie : Vêtements
+Étiquettes : chaussettes, fun, accessoire

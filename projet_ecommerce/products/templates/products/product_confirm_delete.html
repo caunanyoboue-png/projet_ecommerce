@@ -1,0 +1,11 @@
+{% extends 'users/base.html' %}
+{% block title %}Supprimer produit{% endblock %}
+{% block content %}
+<h2>Confirmer la suppression</h2>
+<p>Voulez-vous vraiment supprimer "{{ object.name }}" ?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Oui, supprimer</button>
+    <a href="{% url 'seller_dashboard' %}">Annuler</a>
+</form>
+{% endblock %}

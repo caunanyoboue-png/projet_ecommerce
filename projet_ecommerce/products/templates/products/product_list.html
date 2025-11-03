@@ -1,0 +1,48 @@
+{% extends "users/base.html" %}
+{% block title %}Produits{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">🛍️ Tous les produits</h1>
+
+{% if products %}
+    <div class="row">
+        {% for product in products %}
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5>{{ product.name }}</h5>
+                    <!-- 
+                    Afficher prix en € & version FCFA (1 EUR = 655.957 FCFA)
+                    floatformat:2 & floatformat:6 pour gérer les décimales, c'est à dire
+                    afficher toujours 2 nombres après la virgule pour EUR et 6 pour FCFA
+                    6 décimales pour éviter les erreurs d'arrondi avant conversion
+                    -->
+                    <p>
+                        <span class="price-eur">{{ product.price|floatformat:2 }} €</span>
+                        &nbsp;/&nbsp;
+                        <span class="price-fcfa" data-eur="{{ product.price|floatformat:6 }}"></span> FCFA
+                    </p>
+                    <script>
+                    (function(el){
+                      // calcule et affiche FCFA pour ce produit (arrondi)
+                      var eur = parseFloat(el.getAttribute('data-eur')) || 0;
+                      var fcfa = Math.round(eur * 655.957);
+                      el.textContent = fcfa.toLocaleString('fr-FR');
+                    })(document.currentScript.previousElementSibling.querySelector('.price-fcfa'));
+                    </script>
+                    <!-- 
+                        C'EST LE BOUTON QUI AJOUTE AU PANIER !
+                        Il appelle l'URL 'add_to_cart' définie dans orders/urls.py
+                        -->
+                        <a href="{% url 'add_to_cart' product.id %}" class="btn btn-primary mt-auto">
+                            Ajouter au panier
+                        </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>Aucun produit disponible pour le moment.</p>
+{% endif %}
+{% endblock %}

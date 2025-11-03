@@ -1,0 +1,98 @@
+URLS
+
+* http://127.0.0.1:8000/users:
+Page not found (404)
+Request Method:	GET
+Request URL:	http://127.0.0.1:8000/users
+Using the URLconf defined in projet_ecommerce.urls, Django tried these URL patterns, in this order:
+
+admin/
+users/
+products/
+The current path, users, didn’t match any of these.
+
+* http://127.0.0.1:8000/users/inscription/vendeur:
+Page not found (404)
+Request Method:	GET
+Request URL:	http://127.0.0.1:8000/users/inscription/vendeur
+Using the URLconf defined in projet_ecommerce.urls, Django tried these URL patterns, in this order:
+
+admin/
+users/ inscription-vendeur/ [name='seller_signup']
+products/
+The current path, users/inscription/vendeur, didn’t match any of these.
+
+* http://127.0.0.1:8000/products:
+Page not found (404)
+Request Method:	GET
+Request URL:	http://127.0.0.1:8000/products
+Using the URLconf defined in projet_ecommerce.urls, Django tried these URL patterns, in this order:
+
+admin/
+users/
+products/
+The current path, products, didn’t match any of these.
+
+* http://127.0.0.1:8000/products/mes-produits/:
+403 Forbidden
+* http://127.0.0.1:8000/products/mes-produits/nouveau/:
+403 Forbidden
+
+* http://127.0.0.1:8000/products/mes-produits/%3Cint:pk%3E/modifier/:
+Page not found (404)
+Request Method:	GET
+Request URL:	http://127.0.0.1:8000/products/mes-produits/%3Cint:pk%3E/modifier/
+Using the URLconf defined in projet_ecommerce.urls, Django tried these URL patterns, in this order:
+
+admin/
+users/
+products/ mes-produits/ [name='seller_dashboard']
+products/ mes-produits/nouveau/ [name='product_create']
+products/ mes-produits/<int:pk>/modifier/ [name='product_update']
+products/ mes-produits/<int:pk>/supprimer/ [name='product_delete']
+The current path, products/mes-produits/<int:pk>/modifier/, didn’t match any of these.
+
+* http://127.0.0.1:8000/products/mes-produits/%3Cint:pk%3E/supprimer/:
+Page not found (404)
+Request Method:	GET
+Request URL:	http://127.0.0.1:8000/products/mes-produits/%3Cint:pk%3E/supprimer/
+Using the URLconf defined in projet_ecommerce.urls, Django tried these URL patterns, in this order:
+
+admin/
+users/
+products/ mes-produits/ [name='seller_dashboard']
+products/ mes-produits/nouveau/ [name='product_create']
+products/ mes-produits/<int:pk>/modifier/ [name='product_update']
+products/ mes-produits/<int:pk>/supprimer/ [name='product_delete']
+The current path, products/mes-produits/<int:pk>/supprimer/, didn’t match any of these.
+__________
+(Voir urls.py)
+
+users/urls.py:
+* inscription-vendeur/	2
+* inscription-client/	2
+* connexion/		3
+* deconnexion/		1
+
+projet_ecommerce/urls.py:
+* admin/	2
+* users/	2
+* products/	1
+* orders/	4
+* (pour users)	3
+
+products/urls.py:
+* (pour products)			1
+* produit/<int:pk>/			2
+* mes-produits/				1
+* mes-produits/nouveau/			4
+* mes-produits/<int:pk>/modifier/	5
+* mes-produits/<int:pk>/supprimer/	6
+
+orders/urls.py:
+* panier/				1
+* ajouter/<int:product_id>/		2
+* supprimer/<int:product_id>/		3
+* checkout/				5
+* checkout/succes/<int:order_id>/	6
+* mes-commandes/			4

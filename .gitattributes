@@ -1,0 +1,5 @@
+# Normalize all text files to use LF line endings: 
+# Signifie que que tous les fichiers texte utiliseront des fins de ligne 
+# LF(Line Feed: Ligne d'alimentation).
+
+* text eol=lf 

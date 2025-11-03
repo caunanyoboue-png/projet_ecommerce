@@ -1,0 +1,21 @@
+{% extends "users/base.html" %}
+
+{% block title %}Commande Confirmée{% endblock %}
+
+{% block content %}
+<div class="container mt-5 text-center">
+    <div class="alert alert-success" role="alert">
+        <h4 class="alert-heading">Merci pour votre commande !</h4>
+        <p>
+            Votre commande numéro <strong>#{{ order.id }}</strong> a été enregistrée avec succès.
+        </p>
+        <hr>
+        <p class.="mb-0">
+            Un email de confirmation (fictif) vous sera envoyé bientôt.
+        </p>
+    </div>
+    <a href="{% url 'product_list' %}" class="btn btn-primary mt-3">
+        ← Retourner à la boutique
+    </a>
+</div>
+{% endblock %}

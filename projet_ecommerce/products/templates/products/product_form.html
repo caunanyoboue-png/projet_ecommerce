@@ -1,0 +1,10 @@
+{% extends 'users/base.html' %}
+{% block title %}Produit{% endblock %}
+{% block content %}
+<h2>{{ form.instance.pk|yesno:"Modifier,Ajouter" }} un produit</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Enregistrer</button>
+</form>
+{% endblock %}

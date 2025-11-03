@@ -1,0 +1,174 @@
+V1:
+
+Bonjour Monsieur Sédrick, et bonjour à tous.
+
+L'objectif du Projet 3 était clair et exigeant : concevoir, développer et tester une plateforme e-commerce MVP (Minimum Viable Product) fonctionnelle. Et ce, dans un délai strict de 5 jours : 4 jours de développement et 1 jour de test.
+
+Aujourd'hui, je suis ici pour vous présenter le résultat de ce sprint. Mission accomplie.
+
+1. La Stratégie : Cahier des Charges et Choix Techniques
+
+Le cahier des charges (que vous avez fourni) définissait 3 rôles : Client, Vendeur, et Administrateur.
+
+Face au délai de 4 jours, le premier choix stratégique a été la stack technique. J'ai choisi Python, un langage que je maîtrise.
+
+Entre Flask et Django, j'ai opté sans hésiter pour Django. Pourquoi ?
+Parce que Flask m'aurait obligé à passer un jour ou deux à construire l'authentification, les rôles, et un back-office.
+Django m'a fourni tout cela "batteries incluses" :
+
+Le système d'authentification (users/forms.py) a été étendu pour gérer is_seller (pour l'exigence EF-2.1).
+
+Le back-office (/admin/) a été généré automatiquement, couvrant l'exigence EF-3 (Gestion Admin) en 15 minutes.
+
+Ce choix m'a permis de me concentrer sur la logique métier : le panier et le checkout.
+
+Le développement a été planifié en 4 Jours :
+
+Jour 1 : Modèles et Admin (models.py, admin.py).
+
+Jour 2 : Parcours Vendeur (CRUD Produits, seller_dashboard).
+
+Jour 3 : Parcours Client (Inscription Client, Panier en session).
+
+Jour 4 : Finalisation (Checkout, et ajout de l'Historique des commandes).
+
+2. Le Jour 5 : La Preuve par le Test
+
+Nous arrivons au Jour 5 : le jour des tests.
+
+Pour ce projet, j'ai suivi la méthodologie de la Matrice de Risque que nous avons définie. J'ai priorisé les fonctionnalités "Haute Priorité" : Authentification, Ajout Panier, Publication Produit, et Commande.
+
+Pour prouver la robustesse du code, j'ai utilisé pytest pour automatiser les tests de régression.
+
+[À CE MOMENT, OUVREZ LE FICHIER report.html]
+
+Ce que vous voyez ici, c'est le rapport de test généré par pytest-html à l'instant. Nous avons 12 tests automatisés qui couvrent tous les scénarios critiques de notre plan.
+
+Vous remarquerez deux choses dans ce rapport : des tests manquants, et des tests en plus.
+
+A. Les tests "manquants" (M-02, M-03, M-04, M-05)
+
+Ceci est un choix stratégique dicté par le délai :
+
+M-02 et M-03 (Admin supprime un produit, Admin désactive un vendeur) testent l'interface d'admin de Django. C'est un produit déjà testé par la fondation Django. Nous avons fait confiance à l'outil.
+
+M-04 (Contact) et M-05 (Modifier Quantité Panier) étaient "Priorité Moyenne". J'ai fait le choix de les sortir du scope de ce MVP pour garantir la livraison du "chemin critique" (l'achat de A à Z).
+
+B. Les tests "en plus" (La rigueur)
+
+Si M. Sédrick vous pose la question sur les "Fixtures" (comme customer_user, test_product...):
+
+"Monsieur, vous voyez 4 fonctions pytest.fixture au début du code. Ce ne sont pas des tests. Ce sont nos 'outils de préparation', nos 'moules'. Au lieu de recréer un client dans chaque test, nous définissons un moule une seule fois. C'est le principe DRY (Don't Repeat Yourself). Pytest ne les compte donc pas."
+
+Si M. Sédrick vous pose la question sur le test en plus (test_M_New_order_history_page):
+
+"Vous voyez un test test_M_New_order_history_page qui n'était pas dans le plan initial. C'est parce que j'ai ajouté la fonctionnalité 'Mes Commandes' au Jour 4. En tant que développeur rigoureux, ma règle est que tout nouveau code doit avoir son test. Ce test prouve que l'historique fonctionne et qu'il n'y a pas de régression."
+
+Enfin, j'ai utilisé un fichier conftest.py pour personnaliser ce rapport, en y ajoutant la colonne "Description", pour qu'il soit plus lisible pour un chef de projet.
+
+3. Bilan (Go / No-Go)
+
+Le projet est livré. Il respecte 100% des exigences "Haute Priorité" du cahier des charges. Le code est stable, testé automatiquement, et prêt pour la présentation.
+
+Le bilan est : GO.
+
+Merci. Je suis disponible pour vos questions ou pour une démonstration manuelle des parcours.
+__________
+V2:
+Titre : Compte Rendu du Projet 3 : Plateforme E-commerce
+
+Sujet : Conception, Développement (4J) et Test (1J) d'un MVP E-commerce.
+
+Bilan : GO
+
+[DEBUT DU SCRIPT]
+
+Bonjour Monsieur Sédrick, bonjour à tous.
+
+L'objectif du Projet 3 était clair et exigeant : concevoir, développer et tester une plateforme e-commerce MVP (Minimum Viable Product) en 5 jours. 4 jours pour le code, 1 jour pour les tests.
+
+Le défi n'était pas seulement technique, il était méthodologique.
+
+Aujourd'hui, je suis venu vous présenter non seulement un MVP fonctionnel, mais surtout la preuve que cette méthodologie a été suivie et respectée. La mission est accomplie.
+
+Ma présentation se fera en 3 points : la Stratégie, l'Exécution, et la Preuve.
+
+1. La Stratégie (Jour 0 et 1)
+
+Le succès de ce sprint s'est joué avant la première ligne de code, lors de l'analyse du Cahier des Charges et de votre Matrice de Risque.
+
+La Matrice de Risque a immédiatement identifié les goulots d'étranglement : l'Authentification (Client/Vendeur), le Panier, et la Publication de Produits étaient classés en Priorité Haute.
+
+Ce diagnostic a dicté tous mes choix techniques :
+
+Premièrement, la Stack : J'ai choisi Python, un langage que je maîtrise, et Django.
+
+Pourquoi Django et pas Flask ? Parce que les fonctionnalités "Priorité Haute" (Authentification) et "Critique" (Gestion Admin) sont fournies "clés en main" par Django.
+
+Choisir Flask aurait été une erreur stratégique. J'aurais passé 50% du temps à réinventer la roue. Grâce à Django, l'exigence EF-3 (Gestion Admin) a été couverte en 15 minutes, me libérant pour la logique métier.
+
+Deuxièmement, le Planning : Le développement a donc été structuré logiquement :
+
+Jour 1 : Les Fondations (Modèles CustomerUser, Product, Order).
+
+Jour 2 : Le Parcours Vendeur (CRUD Produits, seller_dashboard).
+
+Jour 3 : Le Parcours Client (Inscription, Panier en session).
+
+Jour 4 : La Finalisation (Checkout, et ajout de l'Historique des commandes).
+
+2. L'Exécution (Démonstration)
+
+Le résultat est l'application que vous voyez.
+
+(Ici, vous pouvez faire une démonstration manuelle très rapide si vous le souhaitez, ou passer directement à la preuve)
+
+Je peux m'inscrire en tant que Vendeur. (test H-07)
+
+Je peux me connecter et publier un produit. (test H-08)
+
+En me déconnectant et en me connectant en tant que Client, je peux voir ce produit. (test H-09)
+
+Je peux l'ajouter au panier (test H-06), finaliser la commande (test H-05), et consulter mon historique.
+
+3. La Preuve (Le Jour 5 : Tests)
+
+Nous arrivons au Jour 5. Dans un projet professionnel, "terminé" ne signifie rien. "Testé" est ce qui compte.
+
+J'ai donc traduit notre Plan de Test en une suite de tests automatisés avec Pytest.
+
+[À CE MOMENT, OUVREZ LE FICHIER report.html]
+
+Ce que vous voyez ici est le rapport de test généré par pytest-html il y a quelques instants.
+
+Nous avons 12 tests automatisés qui passent au vert, couvrant 100% des scénarios de Priorité Haute définis dans notre matrice.
+
+Je voudrais attirer votre attention sur deux points de ce rapport, qui sont des décisions de gestion de projet.
+
+Point 1 : Le Périmètre de Test (Les tests "manquants")
+
+Vous remarquerez que les tests M-04 (Contact) et M-05 (Modifier Quantité) ne sont pas présents.
+
+C'est une décision de scope délibérée. Conformément à la Matrice de Risque, ils étaient "Priorité Moyenne". Face au délai de 4 jours, j'ai choisi de les exclure du MVP pour garantir la livraison à 100% du "chemin critique" : l'achat de A à Z.
+
+De même, M-02 et M-03 (Actions Admin) testent l'interface /admin/ de Django, qui est déjà validée par la fondation Django.
+
+Point 2 : La Rigueur des Tests (Les tests "en plus")
+
+Inversement, vous voyez des fonctions qui n'étaient pas dans le plan de test.
+
+customer_user ou test_product : Ce ne sont pas des tests, ce sont des fixtures. Ce sont nos "moules" à données pour respecter le principe DRY (Don't Repeat Yourself). Pytest ne les compte pas.
+
+test_M_New_order_history_page : Ce test est un ajout. Je l'ai créé au Jour 4 en même temps que la fonctionnalité "Mes Commandes". Notre règle de qualité était : "Nouveau code = Nouveau test". Il prouve que l'historique fonctionne et prévient la régression.
+
+Enfin, vous voyez les descriptions claires pour chaque test. J'ai utilisé conftest.py pour personnaliser le rapport pytest-html et le rendre lisible pour un chef de projet.
+
+4. Bilan (Go / No-Go)
+
+Pour conclure :
+
+Le Cahier des Charges a été respecté.
+Les fonctionnalités de Priorité Haute sont 100% fonctionnelles.
+Le code est stable et couvert par 12 tests automatisés.
+
+Le projet est livré.
