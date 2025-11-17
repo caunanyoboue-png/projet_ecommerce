@@ -14,7 +14,6 @@ User = get_user_model()
 # ---
 
 @pytest.fixture
-@pytest.mark.django_db
 def customer_user():
     """Crée un utilisateur CLIENT (is_seller=False) pour les tests."""
     return User.objects.create_user(
@@ -24,7 +23,6 @@ def customer_user():
     )
 
 @pytest.fixture
-@pytest.mark.django_db
 def seller_user():
     """Crée un utilisateur VENDEUR (is_seller=True) pour les tests."""
     return User.objects.create_user(
@@ -34,13 +32,11 @@ def seller_user():
     )
 
 @pytest.fixture
-@pytest.mark.django_db
 def category():
     """Crée une catégorie de produit."""
     return Category.objects.create(name='Casques')
 
 @pytest.fixture
-@pytest.mark.django_db
 def test_product(seller_user, category):
     """Crée un produit de test lié au vendeur."""
     return Product.objects.create(

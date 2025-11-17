@@ -52,3 +52,4 @@ def pytest_html_environment(config):
         "Date": datetime.now().strftime("%d/%m/%Y %H:%M:%S"),
         "Framework": "pytest + pytest-html 4.1.1",
     }
+
